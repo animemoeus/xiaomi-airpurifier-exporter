@@ -1,0 +1,14 @@
+services:
+  exporter:
+    build: .
+    container_name: xiaomi-exporter
+    environment:
+      MI_IP: ${MI_IP:?MI_IP is required}
+      MI_TOKEN: ${MI_TOKEN:?MI_TOKEN is required}
+      MI_TYPE: ${MI_TYPE:-miot}
+      POLL_INTERVAL: ${POLL_INTERVAL:-30}
+      PORT: ${PORT:-8000}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    ports:
+      - "${EXPORTER_PORT:-8002}:${PORT:-8000}"
+    restart: unless-stopped
