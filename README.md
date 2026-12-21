@@ -83,11 +83,10 @@ scrape_configs:
         labels:
           room: "bedroom"
           device: "purifier-4"
-      # Add more purifiers if your air quality anxiety scales horizontally:
-      # - targets: ["localhost:8003"]
-      #   labels:
-      #     room: "living-room"
-      #     device: "purifier-4-pro"
+      - targets: ["localhost:8003"]
+        labels:
+          room: "living-room"
+          device: "purifier-4-pro"
 ```
 
 ## Grafana dashboard
