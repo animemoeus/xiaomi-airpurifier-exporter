@@ -20,42 +20,42 @@ class AirPurifierMetrics:
     def __init__(self, registry: CollectorRegistry = REGISTRY) -> None:
         self.up = Gauge(
             "xiaomi_airpurifier_up",
-            "Status koneksi ke air purifier (1=ok, 0=gagal)",
+            "Connection status to the air purifier (1=ok, 0=error)",
             registry=registry,
         )
         self.pm25 = Gauge(
             "xiaomi_airpurifier_pm25",
-            "Kualitas udara PM2.5 (ug/m3)",
+            "Air quality PM2.5 (ug/m3)",
             registry=registry,
         )
         self.temperature = Gauge(
             "xiaomi_airpurifier_temperature_celsius",
-            "Suhu ruangan (C)",
+            "Room temperature (C)",
             registry=registry,
         )
         self.humidity = Gauge(
             "xiaomi_airpurifier_humidity_percent",
-            "Kelembapan ruangan (%)",
+            "Room humidity (%)",
             registry=registry,
         )
         self.motor_speed = Gauge(
             "xiaomi_airpurifier_motor_rpm",
-            "Kecepatan kipas (RPM)",
+            "Fan motor speed (RPM)",
             registry=registry,
         )
         self.filter_life = Gauge(
             "xiaomi_airpurifier_filter_life_percent",
-            "Sisa umur filter (%)",
+            "Remaining filter life (%)",
             registry=registry,
         )
         self.filter_hours = Gauge(
             "xiaomi_airpurifier_filter_hours_used",
-            "Lama pemakaian filter (jam)",
+            "Filter usage duration (hours)",
             registry=registry,
         )
         self.power = Gauge(
             "xiaomi_airpurifier_power",
-            "Status nyala (1=on, 0=off)",
+            "Power state (1=on, 0=off)",
             registry=registry,
         )
         self._numeric_fields: tuple[tuple[str, Gauge], ...] = (
@@ -93,7 +93,7 @@ def collect_once(device: AirPurifierDevice, metrics: AirPurifierMetrics) -> bool
     try:
         status = device.status()
     except Exception as exc:
-        logger.warning("Gagal mengambil data perangkat: %s", exc)
+        logger.warning("Failed to collect device status: %s", exc)
         metrics.mark_down()
         return False
 
@@ -114,7 +114,7 @@ def run(
 
     server, _thread = start_http_server(config.port, registry=registry)
     logger.info(
-        "Exporter berjalan di port %d (type=%s, ip=%s, poll=%ds)",
+        "Exporter listening on port %d (type=%s, ip=%s, poll=%ds)",
         config.port,
         config.device_type,
         config.device_ip,
@@ -127,7 +127,7 @@ def run(
     finally:
         server.shutdown()
         server.server_close()
-        logger.info("Exporter berhenti")
+        logger.info("Exporter stopped")
 
 
 def main() -> None:
@@ -137,7 +137,7 @@ def main() -> None:
         logging.basicConfig(
             level=logging.ERROR, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
         )
-        logger.error("Konfigurasi tidak valid: %s", exc)
+        logger.error("Invalid configuration: %s", exc)
         raise SystemExit(1) from exc
 
     logging.basicConfig(
@@ -148,7 +148,7 @@ def main() -> None:
     stop_event = threading.Event()
 
     def _handle_signal(signum: int, _frame: FrameType | None) -> None:
-        logger.info("Menerima sinyal %s, menghentikan exporter...", signal.Signals(signum).name)
+        logger.info("Received %s, shutting down exporter...", signal.Signals(signum).name)
         stop_event.set()
 
     signal.signal(signal.SIGINT, _handle_signal)

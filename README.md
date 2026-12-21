@@ -1,43 +1,43 @@
 # Xiaomi Air Purifier Exporter
 
-Exporter Prometheus sederhana untuk membaca status Xiaomi Air Purifier lewat jaringan lokal dan menampilkannya di endpoint `/metrics`.
+Because apparently owning a fan with a HEPA filter feels incomplete until its RPM sits on a Prometheus dashboard next to your actual production servers. This tiny exporter polls a Xiaomi Air Purifier over the local network and serves the numbers at `/metrics`, so you can stare at PM2.5 graphs instead of opening a window.
 
-## Kebutuhan
+## Requirements
 
-- Docker dan Docker Compose untuk menjalankan lewat container
-- Python 3.12 atau lebih baru beserta `uv` jika dijalankan langsung di host
+- Docker and Docker Compose, assuming you already enjoy wrapping 160 lines of Python in a container
+- Python 3.12 or newer plus `uv` if you prefer running it directly on your machine like some kind of minimalist
 
-## Menjalankan dengan Docker Compose
+## Running with Docker Compose
 
-Salin template konfigurasi lalu sesuaikan IP dan token perangkat:
+Copy the example config and paste in your purifier's IP along with the 32-character Xiaomi token you spent way too long extracting from some sketchy script:
 
 ```bash
 cp .env.example .env
 ```
 
-Jalankan container:
+Build and start the container:
 
 ```bash
 docker compose up -d --build
 ```
 
-Periksa metrik di `http://localhost:8002/metrics`. Port host mengikuti nilai `EXPORTER_PORT` di `.env`.
+Check `http://localhost:8002/metrics` (or whatever you stuffed into `EXPORTER_PORT` inside `.env`) and admire your glorious bedroom telemetry.
 
-## Menjalankan secara lokal dengan uv
+## Running locally with uv
 
-Pasang dependensi:
+Install the dependencies:
 
 ```bash
 uv sync
 ```
 
-Jalankan exporter dengan variabel environment dari `.env` atau langsung dari shell:
+Start it straight from the shell with your real values:
 
 ```bash
 MI_IP=192.168.1.100 MI_TOKEN=00000000000000000000000000000000 uv run xiaomi-exporter
 ```
 
-Perintah pengecekan lokal:
+Run the checks before pretending everything works:
 
 ```bash
 uv run pytest
@@ -45,32 +45,34 @@ uv run ruff check .
 uv run ruff format --check .
 ```
 
-## Variabel environment
+## Environment variables
 
-| Variabel | Wajib | Default | Keterangan |
+| Variable | Required | Default | What it does |
 | --- | --- | --- | --- |
-| `MI_IP` | Ya | - | Alamat IP lokal Xiaomi Air Purifier |
-| `MI_TOKEN` | Ya | - | Token perangkat Xiaomi (32 karakter hex) |
-| `MI_TYPE` | Tidak | `miot` | Gunakan `miot` untuk seri baru atau `legacy` untuk seri lama (2, 2S, Pro) |
-| `POLL_INTERVAL` | Tidak | `30` | Jeda polling perangkat dalam detik (minimal `1`) |
-| `PORT` | Tidak | `8000` | Port HTTP server di dalam aplikasi atau container |
-| `EXPORTER_PORT` | Tidak | `8002` | Port yang dibuka di host oleh `docker-compose.yml` |
-| `LOG_LEVEL` | Tidak | `INFO` | Level log (`DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`) |
+| `MI_IP` | Yes | - | Local IP address of the air purifier that probably switched IPs after your router rebooted |
+| `MI_TOKEN` | Yes | - | 32-character hex device token from Xiaomi's delightfully user-friendly ecosystem |
+| `MI_TYPE` | No | `miot` | `miot` for newer models, `legacy` for older ones (2, 2S, Pro) |
+| `POLL_INTERVAL` | No | `30` | Seconds between polls (minimum `1`, unless you enjoy DDoSing a household appliance) |
+| `PORT` | No | `8000` | HTTP port inside the app or container |
+| `EXPORTER_PORT` | No | `8002` | Host port exposed by `docker-compose.yml` |
+| `LOG_LEVEL` | No | `INFO` | Standard log level (`DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`) |
 
-## Metrik Prometheus
+## Exposed Prometheus metrics
 
-| Metrik | Keterangan |
+| Metric | Description |
 | --- | --- |
-| `xiaomi_airpurifier_up` | Status koneksi ke perangkat (`1` berhasil, `0` gagal) |
-| `xiaomi_airpurifier_pm25` | Kadar PM2.5 dalam ug/m3 |
-| `xiaomi_airpurifier_temperature_celsius` | Suhu ruangan dalam derajat Celsius |
-| `xiaomi_airpurifier_humidity_percent` | Kelembapan ruangan dalam persen |
-| `xiaomi_airpurifier_motor_rpm` | Kecepatan kipas dalam RPM |
-| `xiaomi_airpurifier_filter_life_percent` | Sisa umur filter dalam persen |
-| `xiaomi_airpurifier_filter_hours_used` | Durasi pemakaian filter dalam jam |
-| `xiaomi_airpurifier_power` | Status daya perangkat (`1` menyala, `0` mati) |
+| `xiaomi_airpurifier_up` | `1` when the purifier actually answers, `0` when it ghosts you |
+| `xiaomi_airpurifier_pm25` | PM2.5 reading in ug/m3 |
+| `xiaomi_airpurifier_temperature_celsius` | Room temperature in Celsius |
+| `xiaomi_airpurifier_humidity_percent` | Room humidity in percent |
+| `xiaomi_airpurifier_motor_rpm` | Fan motor speed in RPM |
+| `xiaomi_airpurifier_filter_life_percent` | Remaining filter life so you can ignore the replacement warning in high definition |
+| `xiaomi_airpurifier_filter_hours_used` | Hours the filter has been suffering |
+| `xiaomi_airpurifier_power` | `1` if it is on, `0` if you are breathing unfiltered air |
 
-## Contoh konfigurasi Prometheus
+## Prometheus scrape config
+
+Drop this into Prometheus and pretend your living room now has enterprise observability:
 
 ```yaml
 scrape_configs:
