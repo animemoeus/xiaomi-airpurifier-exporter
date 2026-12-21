@@ -81,3 +81,7 @@ scrape_configs:
     static_configs:
       - targets: ["localhost:8002"]
 ```
+
+## Grafana dashboard
+
+An import-ready dashboard lives at `grafana/dashboard.json` in case raw numbers feel too austere. In Grafana, open `Dashboards -> Import -> Upload dashboard JSON file`, pick `grafana/dashboard.json`, select your Prometheus data source, and enjoy five rows of charts dedicated to a box that blows air through paper.
