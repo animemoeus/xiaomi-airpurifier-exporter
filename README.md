@@ -72,7 +72,7 @@ uv run ruff format --check .
 
 ## Prometheus scrape config
 
-Drop this into Prometheus and pretend your living room now has enterprise observability:
+Drop this into `prometheus.yml` and pretend your living room now has enterprise observability. Tag targets with `labels` so you can filter by room, device, or whatever else helps you justify running Prometheus for a fan:
 
 ```yaml
 scrape_configs:
@@ -80,8 +80,18 @@ scrape_configs:
     scrape_interval: 30s
     static_configs:
       - targets: ["localhost:8002"]
+        labels:
+          room: "bedroom"
+          device: "purifier-4"
+      # Add more purifiers if your air quality anxiety scales horizontally:
+      # - targets: ["localhost:8003"]
+      #   labels:
+      #     room: "living-room"
+      #     device: "purifier-4-pro"
 ```
 
 ## Grafana dashboard
 
 An import-ready dashboard lives at `grafana/dashboard.json` in case raw numbers feel too austere. In Grafana, open `Dashboards -> Import -> Upload dashboard JSON file`, pick `grafana/dashboard.json`, select your Prometheus data source, and enjoy five rows of charts dedicated to a box that blows air through paper.
+
+Once it loads, the top bar lets you filter by `Job`, `Instance`, and `Room` (all multi-select). For any other Prometheus label you invented, like `device` or `floor`, click `Label Filters` (Grafana ad-hoc filter) and narrow down the graphs without touching a single query. Leaving `Room` on `All` still matches every series even if you never bothered adding a `room` label in Prometheus.
