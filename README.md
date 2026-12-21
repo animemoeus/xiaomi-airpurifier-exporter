@@ -5,11 +5,30 @@ Because apparently owning a fan with a HEPA filter feels incomplete until its RP
 ## Requirements
 
 - Docker and Docker Compose, assuming you already enjoy wrapping 160 lines of Python in a container
-- Python 3.12 or newer plus `uv` if you prefer running it directly on your machine like some kind of minimalist
+
+## Getting your device token
+
+Use [Xiaomi Cloud Tokens Extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor/) to pull the local IP address and 32-character token for devices linked to your Xiaomi Cloud account.
+
+On Linux, run:
+
+```bash
+bash <(curl -L https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor/raw/master/run.sh)
+```
+
+If you would rather run it in Docker:
+
+```bash
+bash <(curl -L https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor/raw/master/run_docker.sh)
+```
+
+On Windows, download and run [token_extractor.exe](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor/releases/latest/download/token_extractor.exe).
+
+Sign in with your Xiaomi Home credentials (email or Xiaomi Cloud account ID and password), or pick QR code login if 2FA gets in the way. Choose your Xiaomi server region (such as `cn` or `de`), or leave it empty to check all regions. Copy your purifier's IP and token from the output into `MI_IP` and `MI_TOKEN`.
 
 ## Running with Docker Compose
 
-Copy the example config and paste in your purifier's IP along with the 32-character Xiaomi token you spent way too long extracting from some sketchy script:
+Copy the example config and paste in the `MI_IP` and `MI_TOKEN` values you just extracted:
 
 ```bash
 cp .env.example .env
@@ -22,28 +41,6 @@ docker compose up -d --build
 ```
 
 Check `http://localhost:8002/metrics` (or whatever you stuffed into `EXPORTER_PORT` inside `.env`) and admire your glorious bedroom telemetry.
-
-## Running locally with uv
-
-Install the dependencies:
-
-```bash
-uv sync
-```
-
-Start it straight from the shell with your real values:
-
-```bash
-MI_IP=192.168.1.100 MI_TOKEN=00000000000000000000000000000000 uv run xiaomi-exporter
-```
-
-Run the checks before pretending everything works:
-
-```bash
-uv run pytest
-uv run ruff check .
-uv run ruff format --check .
-```
 
 ## Environment variables
 
@@ -91,6 +88,6 @@ scrape_configs:
 
 ## Grafana dashboard
 
-An import-ready dashboard lives at `grafana/dashboard.json` in case raw numbers feel too austere. In Grafana, open `Dashboards -> Import -> Upload dashboard JSON file`, pick `grafana/dashboard.json`, select your Prometheus data source, and enjoy five rows of charts dedicated to a box that blows air through paper.
+An import-ready dashboard lives at [grafana/dashboard.json](grafana/dashboard.json).
 
-Once it loads, the top bar lets you filter by `Job`, `Instance`, and `Room` (all multi-select). For any other Prometheus label you invented, like `device` or `floor`, click `Label Filters` (Grafana ad-hoc filter) and narrow down the graphs without touching a single query. Leaving `Room` on `All` still matches every series even if you never bothered adding a `room` label in Prometheus.
+![Xiaomi Air Purifier Grafana Dashboard](assets/grafana-dashboard.png)

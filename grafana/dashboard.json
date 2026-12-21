@@ -32,111 +32,13 @@
     },
     {
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
-      "fieldConfig": {
-        "defaults": {
-          "color": { "mode": "thresholds" },
-          "mappings": [
-            {
-              "options": {
-                "0": { "color": "red", "index": 0, "text": "DOWN" },
-                "1": { "color": "green", "index": 1, "text": "UP" }
-              },
-              "type": "value"
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              { "color": "red", "value": null },
-              { "color": "green", "value": 1 }
-            ]
-          }
-        },
-        "overrides": []
-      },
-      "gridPos": { "h": 4, "w": 3, "x": 0, "y": 1 },
-      "id": 2,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "orientation": "auto",
-        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "editorMode": "code",
-          "expr": "xiaomi_airpurifier_up{job=~\"$job\",instance=~\"$instance\",room=~\"$room\"}",
-          "instant": true,
-          "legendFormat": "{{instance}}",
-          "range": false,
-          "refId": "A"
-        }
-      ],
-      "title": "Exporter Status",
-      "type": "stat"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "${datasource}" },
-      "fieldConfig": {
-        "defaults": {
-          "color": { "mode": "thresholds" },
-          "mappings": [
-            {
-              "options": {
-                "0": { "color": "text", "index": 0, "text": "OFF" },
-                "1": { "color": "green", "index": 1, "text": "ON" }
-              },
-              "type": "value"
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              { "color": "text", "value": null },
-              { "color": "green", "value": 1 }
-            ]
-          }
-        },
-        "overrides": []
-      },
-      "gridPos": { "h": 4, "w": 3, "x": 3, "y": 1 },
-      "id": 3,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "orientation": "auto",
-        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "editorMode": "code",
-          "expr": "xiaomi_airpurifier_power{job=~\"$job\",instance=~\"$instance\",room=~\"$room\"}",
-          "instant": true,
-          "legendFormat": "{{instance}}",
-          "range": false,
-          "refId": "A"
-        }
-      ],
-      "title": "Power State",
-      "type": "stat"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Latest PM2.5 reading from the purifier sensor with trend area over the selected range.",
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
           "decimals": 0,
           "mappings": [],
+          "noValue": "No data",
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -151,8 +53,8 @@
         },
         "overrides": []
       },
-      "gridPos": { "h": 4, "w": 4, "x": 6, "y": 1 },
-      "id": 4,
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 1 },
+      "id": 2,
       "options": {
         "colorMode": "value",
         "graphMode": "area",
@@ -178,6 +80,7 @@
     },
     {
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Air quality band derived from the latest PM2.5 reading using EPA breakpoints.",
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
@@ -186,43 +89,44 @@
               "options": {
                 "from": 0,
                 "result": { "color": "green", "index": 0, "text": "Good" },
-                "to": 12
+                "to": 11.999
               },
               "type": "range"
             },
             {
               "options": {
-                "from": 12.01,
+                "from": 12,
                 "result": { "color": "yellow", "index": 1, "text": "Moderate" },
-                "to": 35
+                "to": 34.999
               },
               "type": "range"
             },
             {
               "options": {
-                "from": 35.01,
+                "from": 35,
                 "result": { "color": "orange", "index": 2, "text": "Unhealthy (SG)" },
-                "to": 55
+                "to": 54.999
               },
               "type": "range"
             },
             {
               "options": {
-                "from": 55.01,
+                "from": 55,
                 "result": { "color": "red", "index": 3, "text": "Unhealthy" },
-                "to": 150
+                "to": 149.999
               },
               "type": "range"
             },
             {
               "options": {
-                "from": 150.01,
+                "from": 150,
                 "result": { "color": "purple", "index": 4, "text": "Hazardous" },
-                "to": 9999
+                "to": 99999
               },
               "type": "range"
             }
           ],
+          "noValue": "No data",
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -236,8 +140,8 @@
         },
         "overrides": []
       },
-      "gridPos": { "h": 4, "w": 4, "x": 10, "y": 1 },
-      "id": 5,
+      "gridPos": { "h": 4, "w": 4, "x": 6, "y": 1 },
+      "id": 3,
       "options": {
         "colorMode": "background",
         "graphMode": "none",
@@ -264,11 +168,13 @@
     },
     {
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Latest room temperature reading reported by the purifier.",
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
           "decimals": 1,
           "mappings": [],
+          "noValue": "No data",
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -282,8 +188,8 @@
         },
         "overrides": []
       },
-      "gridPos": { "h": 4, "w": 3, "x": 14, "y": 1 },
-      "id": 6,
+      "gridPos": { "h": 4, "w": 5, "x": 10, "y": 1 },
+      "id": 4,
       "options": {
         "colorMode": "value",
         "graphMode": "area",
@@ -309,11 +215,13 @@
     },
     {
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Latest relative humidity reading reported by the purifier.",
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
           "decimals": 0,
           "mappings": [],
+          "noValue": "No data",
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -327,8 +235,8 @@
         },
         "overrides": []
       },
-      "gridPos": { "h": 4, "w": 3, "x": 17, "y": 1 },
-      "id": 7,
+      "gridPos": { "h": 4, "w": 5, "x": 15, "y": 1 },
+      "id": 5,
       "options": {
         "colorMode": "value",
         "graphMode": "area",
@@ -354,11 +262,13 @@
     },
     {
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Current fan motor speed in revolutions per minute.",
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
           "decimals": 0,
           "mappings": [],
+          "noValue": "No data",
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -373,7 +283,7 @@
         "overrides": []
       },
       "gridPos": { "h": 4, "w": 4, "x": 20, "y": 1 },
-      "id": 8,
+      "id": 6,
       "options": {
         "colorMode": "value",
         "graphMode": "area",
@@ -399,13 +309,15 @@
     },
     {
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Remaining HEPA filter life per device. Orange warns below 30%; red warns below 15%.",
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
           "decimals": 0,
+          "mappings": [],
           "max": 100,
           "min": 0,
-          "mappings": [],
+          "noValue": "No data",
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -419,16 +331,17 @@
         },
         "overrides": []
       },
-      "gridPos": { "h": 5, "w": 8, "x": 0, "y": 5 },
-      "id": 9,
+      "gridPos": { "h": 3, "w": 8, "x": 0, "y": 5 },
+      "id": 7,
       "options": {
-        "minVizHeight": 75,
-        "minVizWidth": 75,
-        "orientation": "auto",
+        "displayMode": "basic",
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": false },
+        "minVizHeight": 16,
+        "minVizWidth": 8,
+        "orientation": "horizontal",
         "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
-        "showThresholdLabels": false,
-        "showThresholdMarkers": true,
-        "sizing": "auto"
+        "showUnfilled": true,
+        "valueMode": "color"
       },
       "targets": [
         {
@@ -442,15 +355,17 @@
         }
       ],
       "title": "Filter Life Remaining",
-      "type": "gauge"
+      "type": "bargauge"
     },
     {
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Mean PM2.5 concentration over the trailing 24 hours.",
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
           "decimals": 1,
           "mappings": [],
+          "noValue": "No data",
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -465,8 +380,8 @@
         },
         "overrides": []
       },
-      "gridPos": { "h": 5, "w": 8, "x": 8, "y": 5 },
-      "id": 12,
+      "gridPos": { "h": 3, "w": 4, "x": 8, "y": 5 },
+      "id": 8,
       "options": {
         "colorMode": "value",
         "graphMode": "none",
@@ -493,6 +408,111 @@
     },
     {
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Current purifier power state (ON or OFF).",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "mappings": [
+            {
+              "options": {
+                "0": { "color": "#6E7681", "index": 0, "text": "OFF" },
+                "1": { "color": "blue", "index": 1, "text": "ON" }
+              },
+              "type": "value"
+            }
+          ],
+          "noValue": "No data",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "#6E7681", "value": null },
+              { "color": "blue", "value": 1 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 3, "w": 4, "x": 12, "y": 5 },
+      "id": 9,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "editorMode": "code",
+          "expr": "xiaomi_airpurifier_power{job=~\"$job\",instance=~\"$instance\",room=~\"$room\"}",
+          "instant": true,
+          "legendFormat": "{{instance}}",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Power State",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Whether the exporter can currently reach the purifier.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "mappings": [
+            {
+              "options": {
+                "0": { "color": "red", "index": 0, "text": "DOWN" },
+                "1": { "color": "green", "index": 1, "text": "UP" }
+              },
+              "type": "value"
+            }
+          ],
+          "noValue": "No data",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "red", "value": null },
+              { "color": "green", "value": 1 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 3, "w": 4, "x": 16, "y": 5 },
+      "id": 10,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "editorMode": "code",
+          "expr": "xiaomi_airpurifier_up{job=~\"$job\",instance=~\"$instance\",room=~\"$room\"}",
+          "instant": true,
+          "legendFormat": "{{instance}}",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Exporter Status",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Percentage of successful purifier polls across the selected time range.",
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
@@ -500,6 +520,7 @@
           "mappings": [],
           "max": 100,
           "min": 0,
+          "noValue": "No data",
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -512,8 +533,8 @@
         },
         "overrides": []
       },
-      "gridPos": { "h": 5, "w": 8, "x": 16, "y": 5 },
-      "id": 13,
+      "gridPos": { "h": 3, "w": 4, "x": 20, "y": 5 },
+      "id": 11,
       "options": {
         "colorMode": "value",
         "graphMode": "none",
@@ -528,26 +549,27 @@
         {
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
           "editorMode": "code",
-          "expr": "avg_over_time(xiaomi_airpurifier_up{job=~\"$job\",instance=~\"$instance\",room=~\"$room\"}[24h]) * 100",
+          "expr": "avg_over_time(xiaomi_airpurifier_up{job=~\"$job\",instance=~\"$instance\",room=~\"$room\"}[$__range]) * 100",
           "instant": true,
           "legendFormat": "{{instance}}",
           "range": false,
           "refId": "A"
         }
       ],
-      "title": "24h Exporter Uptime",
+      "title": "Scrape Availability ($__range)",
       "type": "stat"
     },
     {
       "collapsed": false,
-      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 10 },
-      "id": 14,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 8 },
+      "id": 12,
       "panels": [],
       "title": "Air Quality",
       "type": "row"
     },
     {
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "PM2.5 time series with a 1-hour rolling average per instance and EPA threshold guides.",
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "palette-classic" },
@@ -569,6 +591,7 @@
           },
           "mappings": [],
           "min": 0,
+          "softMax": 20,
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -582,7 +605,7 @@
         },
         "overrides": [
           {
-            "matcher": { "id": "byName", "options": "1h Rolling Avg" },
+            "matcher": { "id": "byRegexp", "options": "^1h Avg" },
             "properties": [
               { "id": "custom.fillOpacity", "value": 0 },
               { "id": "custom.lineStyle", "value": { "dash": [6, 4], "fill": "dash" } },
@@ -591,8 +614,8 @@
           }
         ]
       },
-      "gridPos": { "h": 8, "w": 16, "x": 0, "y": 11 },
-      "id": 15,
+      "gridPos": { "h": 9, "w": 16, "x": 0, "y": 9 },
+      "id": 13,
       "options": {
         "legend": {
           "calcs": ["lastNotNull", "min", "max", "mean"],
@@ -615,7 +638,7 @@
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
           "editorMode": "code",
           "expr": "avg_over_time(xiaomi_airpurifier_pm25{job=~\"$job\",instance=~\"$instance\",room=~\"$room\"}[1h])",
-          "legendFormat": "1h Rolling Avg",
+          "legendFormat": "1h Avg ({{instance}})",
           "range": true,
           "refId": "B"
         }
@@ -625,12 +648,15 @@
     },
     {
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Minimum, average, 95th percentile, and maximum PM2.5 per device over the selected range.",
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
           "decimals": 1,
           "mappings": [],
           "min": 0,
+          "noValue": "No data",
+          "softMax": 55,
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -645,10 +671,10 @@
         },
         "overrides": []
       },
-      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 11 },
-      "id": 16,
+      "gridPos": { "h": 9, "w": 8, "x": 16, "y": 9 },
+      "id": 14,
       "options": {
-        "displayMode": "gradient",
+        "displayMode": "basic",
         "legend": { "displayMode": "list", "placement": "bottom", "showLegend": false },
         "minVizHeight": 16,
         "minVizWidth": 8,
@@ -663,7 +689,7 @@
           "editorMode": "code",
           "expr": "min_over_time(xiaomi_airpurifier_pm25{job=~\"$job\",instance=~\"$instance\",room=~\"$room\"}[$__range])",
           "instant": true,
-          "legendFormat": "Min",
+          "legendFormat": "Min ({{instance}})",
           "range": false,
           "refId": "A"
         },
@@ -672,7 +698,7 @@
           "editorMode": "code",
           "expr": "avg_over_time(xiaomi_airpurifier_pm25{job=~\"$job\",instance=~\"$instance\",room=~\"$room\"}[$__range])",
           "instant": true,
-          "legendFormat": "Avg",
+          "legendFormat": "Avg ({{instance}})",
           "range": false,
           "refId": "B"
         },
@@ -681,7 +707,7 @@
           "editorMode": "code",
           "expr": "quantile_over_time(0.95, xiaomi_airpurifier_pm25{job=~\"$job\",instance=~\"$instance\",room=~\"$room\"}[$__range])",
           "instant": true,
-          "legendFormat": "P95",
+          "legendFormat": "P95 ({{instance}})",
           "range": false,
           "refId": "C"
         },
@@ -690,7 +716,7 @@
           "editorMode": "code",
           "expr": "max_over_time(xiaomi_airpurifier_pm25{job=~\"$job\",instance=~\"$instance\",room=~\"$room\"}[$__range])",
           "instant": true,
-          "legendFormat": "Max",
+          "legendFormat": "Max ({{instance}})",
           "range": false,
           "refId": "D"
         }
@@ -700,14 +726,15 @@
     },
     {
       "collapsed": false,
-      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 19 },
-      "id": 17,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 18 },
+      "id": 15,
       "panels": [],
       "title": "Room Environment",
       "type": "row"
     },
     {
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Room temperature trend with indoor comfort thresholds (18 °C to 27 °C).",
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "palette-classic" },
@@ -715,33 +742,36 @@
             "axisBorderShow": false,
             "axisCenteredZero": false,
             "axisColorMode": "text",
-            "axisLabel": "Temperature",
-            "axisPlacement": "left",
+            "axisLabel": "",
+            "axisPlacement": "auto",
             "drawStyle": "line",
-            "fillOpacity": 10,
-            "gradientMode": "none",
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
             "lineInterpolation": "smooth",
             "lineWidth": 2,
             "showPoints": "auto",
-            "spanNulls": false
+            "spanNulls": false,
+            "thresholdsStyle": { "mode": "dashed" }
           },
+          "decimals": 1,
           "mappings": [],
+          "softMax": 34,
+          "softMin": 16,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "blue", "value": null },
+              { "color": "green", "value": 18 },
+              { "color": "orange", "value": 27 },
+              { "color": "red", "value": 32 }
+            ]
+          },
           "unit": "celsius"
         },
-        "overrides": [
-          {
-            "matcher": { "id": "byRegexp", "options": "^Humidity" },
-            "properties": [
-              { "id": "unit", "value": "percent" },
-              { "id": "custom.axisPlacement", "value": "right" },
-              { "id": "custom.axisLabel", "value": "Humidity" },
-              { "id": "color", "value": { "fixedColor": "blue", "mode": "fixed" } }
-            ]
-          }
-        ]
+        "overrides": []
       },
-      "gridPos": { "h": 8, "w": 16, "x": 0, "y": 20 },
-      "id": 18,
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 19 },
+      "id": 16,
       "options": {
         "legend": {
           "calcs": ["lastNotNull", "min", "max", "mean"],
@@ -759,75 +789,38 @@
           "legendFormat": "Temperature ({{instance}})",
           "range": true,
           "refId": "A"
-        },
-        {
-          "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "editorMode": "code",
-          "expr": "xiaomi_airpurifier_humidity_percent{job=~\"$job\",instance=~\"$instance\",room=~\"$room\"}",
-          "legendFormat": "Humidity ({{instance}})",
-          "range": true,
-          "refId": "B"
         }
       ],
-      "title": "Temperature & Humidity",
+      "title": "Temperature Over Time",
       "type": "timeseries"
     },
     {
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Relative humidity trend with indoor comfort thresholds (35% to 65%).",
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "thresholds" },
-          "decimals": 1,
-          "max": 50,
-          "min": 0,
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              { "color": "blue", "value": null },
-              { "color": "green", "value": 18 },
-              { "color": "orange", "value": 27 },
-              { "color": "red", "value": 32 }
-            ]
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "thresholdsStyle": { "mode": "dashed" }
           },
-          "unit": "celsius"
-        },
-        "overrides": []
-      },
-      "gridPos": { "h": 8, "w": 4, "x": 16, "y": 20 },
-      "id": 19,
-      "options": {
-        "minVizHeight": 75,
-        "minVizWidth": 75,
-        "orientation": "auto",
-        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
-        "showThresholdLabels": false,
-        "showThresholdMarkers": true,
-        "sizing": "auto"
-      },
-      "targets": [
-        {
-          "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "editorMode": "code",
-          "expr": "xiaomi_airpurifier_temperature_celsius{job=~\"$job\",instance=~\"$instance\",room=~\"$room\"}",
-          "instant": true,
-          "legendFormat": "{{instance}}",
-          "range": false,
-          "refId": "A"
-        }
-      ],
-      "title": "Temperature Gauge",
-      "type": "gauge"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "${datasource}" },
-      "fieldConfig": {
-        "defaults": {
-          "color": { "mode": "thresholds" },
           "decimals": 0,
+          "mappings": [],
           "max": 100,
           "min": 0,
-          "mappings": [],
+          "softMax": 80,
+          "softMin": 20,
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -841,41 +834,41 @@
         },
         "overrides": []
       },
-      "gridPos": { "h": 8, "w": 4, "x": 20, "y": 20 },
-      "id": 20,
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 19 },
+      "id": 17,
       "options": {
-        "minVizHeight": 75,
-        "minVizWidth": 75,
-        "orientation": "auto",
-        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
-        "showThresholdLabels": false,
-        "showThresholdMarkers": true,
-        "sizing": "auto"
+        "legend": {
+          "calcs": ["lastNotNull", "min", "max", "mean"],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": { "mode": "multi", "sort": "none" }
       },
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
           "editorMode": "code",
           "expr": "xiaomi_airpurifier_humidity_percent{job=~\"$job\",instance=~\"$instance\",room=~\"$room\"}",
-          "instant": true,
-          "legendFormat": "{{instance}}",
-          "range": false,
+          "legendFormat": "Humidity ({{instance}})",
+          "range": true,
           "refId": "A"
         }
       ],
-      "title": "Humidity Gauge",
-      "type": "gauge"
+      "title": "Humidity Over Time",
+      "type": "timeseries"
     },
     {
       "collapsed": false,
-      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 28 },
-      "id": 21,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 27 },
+      "id": 18,
       "panels": [],
       "title": "Fan & Power",
       "type": "row"
     },
     {
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Fan motor RPM (left axis) compared with PM2.5 (right axis, dashed).",
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "palette-classic" },
@@ -912,8 +905,8 @@
           }
         ]
       },
-      "gridPos": { "h": 8, "w": 14, "x": 0, "y": 29 },
-      "id": 22,
+      "gridPos": { "h": 8, "w": 14, "x": 0, "y": 28 },
+      "id": 19,
       "options": {
         "legend": {
           "calcs": ["lastNotNull", "min", "max", "mean"],
@@ -941,19 +934,20 @@
           "refId": "B"
         }
       ],
-      "title": "Fan Motor RPM vs PM2.5",
+      "title": "Fan Speed vs PM2.5",
       "type": "timeseries"
     },
     {
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "State history for purifier power (ON/OFF) and exporter reachability (UP/DOWN).",
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
           "mappings": [
             {
               "options": {
-                "0": { "color": "red", "index": 0, "text": "OFF / DOWN" },
-                "1": { "color": "green", "index": 1, "text": "ON / UP" }
+                "0": { "color": "red", "index": 0, "text": "DOWN" },
+                "1": { "color": "green", "index": 1, "text": "UP" }
               },
               "type": "value"
             }
@@ -966,10 +960,38 @@
             ]
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": { "id": "byRegexp", "options": "^Power" },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "0": { "color": "#525866", "index": 0, "text": "OFF" },
+                      "1": { "color": "blue", "index": 1, "text": "ON" }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    { "color": "#525866", "value": null },
+                    { "color": "blue", "value": 1 }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       },
-      "gridPos": { "h": 8, "w": 10, "x": 14, "y": 29 },
-      "id": 23,
+      "gridPos": { "h": 8, "w": 10, "x": 14, "y": 28 },
+      "id": 20,
       "options": {
         "alignValue": "center",
         "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
@@ -991,7 +1013,7 @@
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
           "editorMode": "code",
           "expr": "xiaomi_airpurifier_up{job=~\"$job\",instance=~\"$instance\",room=~\"$room\"}",
-          "legendFormat": "Exporter Up ({{instance}})",
+          "legendFormat": "Exporter ({{instance}})",
           "range": true,
           "refId": "B"
         }
@@ -1001,24 +1023,25 @@
     },
     {
       "collapsed": false,
-      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 37 },
-      "id": 24,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 36 },
+      "id": 21,
       "panels": [],
       "title": "Filter Health & Range Summary",
       "type": "row"
     },
     {
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Filter life percentage over time with a dashed warning line at 15%.",
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "fixed", "fixedColor": "green" },
+          "color": { "mode": "palette-classic" },
           "custom": {
             "axisBorderShow": false,
             "axisCenteredZero": false,
             "axisColorMode": "text",
             "axisPlacement": "auto",
             "drawStyle": "line",
-            "fillOpacity": 15,
+            "fillOpacity": 12,
             "gradientMode": "opacity",
             "lineInterpolation": "stepAfter",
             "lineWidth": 2,
@@ -1034,15 +1057,15 @@
             "mode": "absolute",
             "steps": [
               { "color": "red", "value": null },
-              { "color": "green", "value": 15 }
+              { "color": "orange", "value": 15 }
             ]
           },
           "unit": "percent"
         },
         "overrides": []
       },
-      "gridPos": { "h": 7, "w": 24, "x": 0, "y": 38 },
-      "id": 25,
+      "gridPos": { "h": 6, "w": 16, "x": 0, "y": 37 },
+      "id": 22,
       "options": {
         "legend": {
           "calcs": ["lastNotNull", "min", "max"],
@@ -1067,6 +1090,7 @@
     },
     {
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Share of the selected time range during which the purifier was powered on.",
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
@@ -1074,6 +1098,7 @@
           "mappings": [],
           "max": 100,
           "min": 0,
+          "noValue": "No data",
           "thresholds": {
             "mode": "absolute",
             "steps": [{ "color": "blue", "value": null }]
@@ -1082,17 +1107,17 @@
         },
         "overrides": []
       },
-      "gridPos": { "h": 4, "w": 8, "x": 0, "y": 45 },
-      "id": 27,
+      "gridPos": { "h": 3, "w": 8, "x": 16, "y": 37 },
+      "id": 23,
       "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
+        "displayMode": "basic",
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": false },
+        "minVizHeight": 16,
+        "minVizWidth": 8,
+        "orientation": "horizontal",
         "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
+        "showUnfilled": true,
+        "valueMode": "color"
       },
       "targets": [
         {
@@ -1106,62 +1131,17 @@
         }
       ],
       "title": "Power On Ratio ($__range)",
-      "type": "stat"
+      "type": "bargauge"
     },
     {
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
-      "fieldConfig": {
-        "defaults": {
-          "color": { "mode": "thresholds" },
-          "decimals": 2,
-          "mappings": [],
-          "max": 100,
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              { "color": "red", "value": null },
-              { "color": "yellow", "value": 95 },
-              { "color": "green", "value": 99 }
-            ]
-          },
-          "unit": "percent"
-        },
-        "overrides": []
-      },
-      "gridPos": { "h": 4, "w": 8, "x": 8, "y": 45 },
-      "id": 28,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "editorMode": "code",
-          "expr": "avg_over_time(xiaomi_airpurifier_up{job=~\"$job\",instance=~\"$instance\",room=~\"$room\"}[$__range]) * 100",
-          "instant": true,
-          "legendFormat": "{{instance}}",
-          "range": false,
-          "refId": "A"
-        }
-      ],
-      "title": "Scrape Availability ($__range)",
-      "type": "stat"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Highest fan motor speed recorded during the selected time range.",
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
           "decimals": 0,
           "mappings": [],
+          "noValue": "No data",
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -1175,8 +1155,8 @@
         },
         "overrides": []
       },
-      "gridPos": { "h": 4, "w": 8, "x": 16, "y": 45 },
-      "id": 29,
+      "gridPos": { "h": 3, "w": 8, "x": 16, "y": 40 },
+      "id": 24,
       "options": {
         "colorMode": "value",
         "graphMode": "none",
@@ -1312,5 +1292,5 @@
   "timezone": "browser",
   "title": "Xiaomi Air Purifier",
   "uid": "xiaomi-airpurifier",
-  "version": 2
+  "version": 3
 }
